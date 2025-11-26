@@ -1,0 +1,30 @@
+{
+  "build": {
+    "dockerfile": "./Dockerfile"
+  },
+  "features": {},
+  "workspaceFolder": "/workspaces/${localWorkspaceFolderBasename}",
+  "remoteEnv": {
+  },
+  "onCreateCommand": "./.devcontainer/bin/setup",
+  "postCreateCommand": "./.devcontainer/bin/build",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "DavidAnson.vscode-markdownlint",
+        "ms-azuretools.vscode-containers"
+      ],
+      "settings": {
+        "editor.renderWhitespace": "all",
+        "terminal.integrated.scrollback": 20000,
+        "terminal.integrated.profiles.linux": {
+          "bash": {
+            "path": "/bin/bash",
+            "args": ["--login"]
+          }
+        },
+        "terminal.integrated.defaultProfile.linux": "bash"
+      }
+    }
+  }
+}

@@ -1,0 +1,33 @@
+#!/usr/bin/env bash
+set -euo pipefail
+IFS=$'\n\t'
+
+# curl -o .devcontainer/bin/git-completion.sh https://raw.githubusercontent.com/git/git/master/contrib/completion/git-completion.bash
+# curl -o .devcontainer/bin/git-prompt.sh https://raw.githubusercontent.com/git/git/master/contrib/completion/git-prompt.sh
+cp .devcontainer/bin/git-prompt.sh "$HOME/git-prompt.sh"
+cp .devcontainer/bin/git-completion.sh "$HOME/git-completion.sh"
+
+# ~/.bashrc に Git 情報関数と PS1 を追記
+cat << 'EOF' >> ~/.bashrc
+# Git completion & prompt setup
+if [ -f ~/git-completion.sh ]; then
+  source ~/git-completion.sh
+fi
+if [ -f ~/git-prompt.sh ]; then
+  source ~/git-prompt.sh
+fi
+
+# Git 情報の表示オプション
+export GIT_PS1_SHOWDIRTYSTATE=1
+export GIT_PS1_SHOWSTASHSTATE=1
+export GIT_PS1_SHOWUNTRACKEDFILES=1
+export GIT_PS1_SHOWUPSTREAM="auto"
+
+PROMPT_COMMAND='PS1="\[\033[1;34m\]\w\[\033[0m\]\[\033[1;37m\]:\[\033[0;36m\]$(__git_ps1 "%s")\[\033[0m\]\$ "'
+EOF
+
+# 履歴や補完など便利設定
+echo 'HISTSIZE=10000' >> ~/.bashrc
+echo 'HISTFILESIZE=20000' >> ~/.bashrc
+echo "bind 'set show-all-if-ambiguous on'" >> ~/.bashrc
+echo "bind 'TAB:menu-complete'" >> ~/.bashrc
